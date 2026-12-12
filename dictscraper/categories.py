@@ -3,7 +3,10 @@ from langchain_huggingface import HuggingFaceEndpoint
 from langchain_core.prompts import PromptTemplate
 import os
 
-os.environ["HUGGINGFACE_API_TOKEN"] = "*****"
+# Set HUGGINGFACEHUB_API_TOKEN in your environment before running:
+#   export HUGGINGFACEHUB_API_TOKEN=hf_...
+if not os.environ.get("HUGGINGFACEHUB_API_TOKEN"):
+    raise SystemExit("Set HUGGINGFACEHUB_API_TOKEN first")
 
 # List of predefined categories
 categories = [
@@ -84,7 +87,6 @@ df.columns = df.columns.str.strip()
 df['Category'] = ''
 
 print(df.head())
-exit
 
 # Iterate through each terminology and predict its category
 for index, row in df.iterrows():
